@@ -32,6 +32,17 @@ public class ProfileAndAadharTest extends DbFixture {
     }
 
     @Test
+    public void profileUpdateRejectsInvalidEmailOrPhone() {
+        AuthenticationService auth = new AuthenticationService();
+        User admin = auth.login("admin", "Admin@123");
+        Assertions.assertThrows(coralcove.util.AppException.class,
+                () -> auth.updateProfile(admin.getId(), "Owner", "not-an-email", "", "avatar-owner.png"));
+        Assertions.assertThrows(coralcove.util.AppException.class,
+                () -> auth.updateProfile(admin.getId(), "Owner", "", "call me", "avatar-owner.png"));
+        Assertions.assertEquals("Aniket Sharma (Owner)", auth.findById(admin.getId()).getDisplayName());
+    }
+
+    @Test
     public void guestAadharCanBeSavedAndVerified() {
         AuthenticationService auth = new AuthenticationService();
         User admin = auth.login("admin", "Admin@123");
