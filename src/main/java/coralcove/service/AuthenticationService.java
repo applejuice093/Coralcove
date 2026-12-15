@@ -108,7 +108,13 @@ public final class AuthenticationService {
         });
     }
 
-    public void updateProfile(long userId, String displayName, String email, String phone, String avatarPath) {
+    public void updateProfile(long userId, String rawDisplayName, String rawEmail, String rawPhone, String avatarPath) {
+        // Validate here (not only in the dialog) so every caller gets the same rules.
+        String displayName = ValidationUtils.optional(rawDisplayName);
+        ValidationUtils.maxLength(displayName, 80, "Display name");
+        ValidationUtils.email(rawEmail, false);
+        String email = ValidationUtils.optional(rawEmail);
+        String phone = ValidationUtils.phone(rawPhone, "Phone");
         Transactions.in(connection -> {
             users.updateProfile(connection, userId, displayName, email, phone, avatarPath);
             audit.log(connection, userId, "PROFILE_UPDATE", "users", String.valueOf(userId), displayName);
