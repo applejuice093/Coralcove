@@ -52,17 +52,35 @@ public final class AadharUtils {
         return null;
     }
 
+    /** Image types JavaFX can display in the KYC preview. */
+    static final java.util.Set<String> IMAGE_EXTENSIONS = java.util.Set.of("png", "jpg", "jpeg", "gif", "bmp");
+
+    /**
+     * Lower-case extension of an uploaded card image. Rejects anything the
+     * preview cannot render (PDFs, executables, extension-less files) so a
+     * guest record never points at a file that shows as "No card uploaded".
+     */
+    public static String imageExtension(String fileName) {
+        String name = fileName == null ? "" : fileName.trim();
+        int dot = name.lastIndexOf('.');
+        String ext = dot > 0 && dot < name.length() - 1
+                ? name.substring(dot + 1).toLowerCase(java.util.Locale.ROOT)
+                : "";
+        if (!IMAGE_EXTENSIONS.contains(ext)) {
+            throw new AppException("Upload the Aadhaar card as a PNG, JPG, GIF or BMP image.");
+        }
+        return ext;
+    }
+
     public static String saveUploadedAadhar(long guestId, File chosenFile) {
+        if (chosenFile == null || !chosenFile.isFile()) {
+            throw new AppException("Choose an existing image file to upload.");
+        }
         try {
             Path targetDir = Path.of("data", "aadhar");
             Files.createDirectories(targetDir);
 
-            String ext = "png";
-            String originalName = chosenFile.getName();
-            int dot = originalName.lastIndexOf('.');
-            if (dot > 0 && dot < originalName.length() - 1) {
-                ext = originalName.substring(dot + 1).toLowerCase();
-            }
+            String ext = imageExtension(chosenFile.getName());
 
             String filename = "aadhar_guest_" + guestId + "_" + System.currentTimeMillis() + "." + ext;
             Path destination = targetDir.resolve(filename);
