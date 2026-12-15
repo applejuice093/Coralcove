@@ -50,7 +50,7 @@ public final class GuestService {
         guest.setFullName(ValidationUtils.required(guest.getFullName(), "Full name"));
         ValidationUtils.maxLength(guest.getFullName(), 120, "Full name");
         ValidationUtils.email(guest.getEmail(), false);
-        guest.setPhone(ValidationUtils.optional(guest.getPhone()));
+        guest.setPhone(ValidationUtils.phone(guest.getPhone(), "Phone"));
         if (guest.getRegisteredOn() == null || guest.getRegisteredOn().isBlank()) {
             guest.setRegisteredOn(DateUtils.iso(DateUtils.today()));
         }

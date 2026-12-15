@@ -223,7 +223,8 @@ public class ResortRulesTest extends DbFixture {
     private Guest saveGuest(String name) {
         Guest guest = new Guest();
         guest.setFullName(name);
-        guest.setPhone("900000" + name.length() + name.charAt(0));
+        // Digits only: GuestService now validates phone numbers.
+        guest.setPhone(String.format("90000%05d", Math.floorMod(name.hashCode(), 100000)));
         guest.setNationality("India");
         return guests.save(guest, true);
     }
