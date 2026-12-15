@@ -2,8 +2,8 @@
 
 [![Java 21](https://img.shields.io/badge/Java-21%2B-ED8B00?logo=openjdk&logoColor=white)](https://openjdk.org/)
 [![JavaFX 21](https://img.shields.io/badge/JavaFX-21-2E7D32?logo=java&logoColor=white)](https://openjfx.io/)
-[![SQLite 3](https://img.shields.io/badge/SQLite-3.46-003B57?logo=sqlite&logoColor=white)](https://sqlite.org/)
-[![Maven Build](https://img.shields.io/badge/Build-Passing-brightgreen?logo=apachemaven&logoColor=white)](https://maven.apache.org/)
+[![SQLite 3](https://img.shields.io/badge/SQLite-3.49-003B57?logo=sqlite&logoColor=white)](https://sqlite.org/)
+[![Maven](https://img.shields.io/badge/Build-Maven%20Wrapper-C71A36?logo=apachemaven&logoColor=white)](https://maven.apache.org/)
 [![License MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)]()
 
@@ -15,7 +15,7 @@
 
 - **Offline-First Resilience**: Full transactional operations stored locally in SQLite with WAL (Write-Ahead Logging) mode. Operates seamlessly without internet dependency.
 - **Strict Clean Architecture**: Four-layer separation of concerns (UI -> Service -> DAO -> Database/Model) with zero circular dependencies.
-- **Indian Regulatory KYC Compliance**: Built-in 12-digit Aadhaar validation with Verhoeff-style checksum verification, document image staging, and instant modal preview.
+- **Indian Regulatory KYC Compliance**: Aadhaar card image capture (PNG / JPG / GIF / BMP), a per-guest verified flag set by front-desk staff, document image staging, and instant modal preview.
 - **Real-Time Folio Accounting**: Transactional master folios with automatic room tariff calculation, POS dining and spa charge posting, GST breakdown (CGST + SGST), and payment recording (Cash, Card, UPI, Bank Transfer).
 - **Housekeeping & Turnover Sync**: Automated room state transitions (`READY`, `OCCUPIED`, `DIRTY`, `HELD`, `OUT_OF_ORDER`) triggered by reservations and front desk check-in/out events.
 - **Role-Based Access Control (RBAC)**: Enforced across 4 distinct roles (`ADMIN` / Owner, `MANAGER`, `FRONT_DESK`, `ATTENDANT`) with tailored navigation menus and API authorization checks.
@@ -60,11 +60,11 @@
 | Layer | Technology | Version | Purpose |
 | :--- | :--- | :--- | :--- |
 | **Language** | Java (OpenJDK) | 21 (LTS) | Virtual threads, record classes, modern syntax, strict typing |
-| **GUI Framework** | JavaFX | 21.0.4 | High-DPI hardware-accelerated desktop UI, Scene Graph, CSS skinning |
-| **Database** | SQLite JDBC | 3.46.0.0 | Zero-configuration, zero-latency local transactional relational storage |
+| **GUI Framework** | JavaFX | 21.0.6 | High-DPI hardware-accelerated desktop UI, Scene Graph, CSS skinning |
+| **Database** | SQLite JDBC (xerial) | 3.49.1.0 | Zero-configuration, zero-latency local transactional relational storage |
 | **Cryptography** | `javax.crypto` (PBKDF2) | Java 21 Standard | NIST SP 800-63B compliant password hashing with HMAC-SHA256 |
 | **Build & Tooling** | Apache Maven & Maven Wrapper | 3.9+ | Cross-platform build automation, dependency resolution, packaging |
-| **Testing** | JUnit Jupiter (JUnit 5) | 5.10.2 | Unit testing and transactional DAO integration verification |
+| **Testing** | JUnit Jupiter (JUnit 5) | 5.11.4 | Unit testing and transactional DAO integration verification |
 | **Export Engines** | Native PDF & CSV Engines | Built-in | Custom zero-dependency PDF 1.4 compiler and RFC 4180 CSV export |
 
 ---
