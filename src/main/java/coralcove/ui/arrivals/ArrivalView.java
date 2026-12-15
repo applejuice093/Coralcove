@@ -238,7 +238,7 @@ public final class ArrivalView extends VBox implements Refreshable {
             FileChooser chooser = new FileChooser();
             chooser.setTitle("Choose Customer Aadhaar Card Photo");
             chooser.getExtensionFilters().addAll(
-                    new FileChooser.ExtensionFilter("Images (*.png, *.jpg, *.jpeg, *.webp)", "*.png", "*.jpg", "*.jpeg", "*.webp")
+                    new FileChooser.ExtensionFilter("Images (*.png, *.jpg, *.jpeg, *.gif, *.bmp)", "*.png", "*.jpg", "*.jpeg", "*.gif", "*.bmp")
             );
             File file = chooser.showOpenDialog(Main.stage());
             if (file != null) {
