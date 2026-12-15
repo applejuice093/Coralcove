@@ -106,23 +106,37 @@ git clone https://github.com/applejuice093/Coralcove.git
 cd Coralcove
 
 # Launch application on Windows
-.\mvnw.cmd javafx:run
+.\mvnw.cmd javafx:run      # or double-click start.bat
 
 # Launch application on macOS / Linux
-./mvnw javafx:run
+./mvnw javafx:run          # or ./start.sh
 ```
+
+If `./mvnw` reports `Permission denied` on an older checkout, run `chmod +x mvnw start.sh` once.
+
+### Configuration
+
+| Setting | Default | How to change |
+| :--- | :--- | :--- |
+| Database file | `data/coralcove.db` (relative to the working directory) | Set the `CORALCOVE_DB` environment variable to another path, e.g. `CORALCOVE_DB=/tmp/demo.db ./mvnw javafx:run` |
+| Logs | `data/coralcove.log` | — |
+| Uploaded Aadhaar scans | `data/aadhar/` | — |
+
+The whole `data/` folder is git-ignored; delete it to start again from a freshly seeded database.
 
 The desktop window will initialize at `1280x800` resolution with the title **`CoralCove | Resort Management`**.
 
 ### Running the Test Suite
 
-Execute the automated test suite covering database schema migrations, password hashing, date collision logic, money rounding, and DAO transactions:
+Execute the automated test suite covering database schema migrations, password hashing, reservation overlap rules, role scoping, input validation, money rounding, date parsing and CSV export:
 
 ```powershell
-.\mvnw.cmd test
+.\mvnw.cmd test        # Windows
+./mvnw test            # macOS / Linux
+./mvnw test -Dtest=MoneyTest   # a single test class
 ```
 
-*(Tests execute against an isolated temporary in-memory database and run headless without opening UI windows).*
+*(Each database test creates its own temporary SQLite file that is deleted afterwards; nothing touches `data/coralcove.db`, and no UI windows are opened.)*
 
 ---
 
