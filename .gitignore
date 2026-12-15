@@ -5,3 +5,15 @@ data/
 *.lck
 .idea/
 *.iml
+
+# Editors / OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Compiled output outside Maven's target/
+out/
+*.class
+
+# Office lock files created while the .docx/.pptx reports are open
+~$*
