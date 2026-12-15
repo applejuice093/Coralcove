@@ -38,10 +38,39 @@ public final class CSVExporter {
         return row.toString();
     }
 
-    private static String escape(String value) {
+    /**
+     * RFC 4180 escaping plus spreadsheet formula neutralisation.
+     *
+     * <p>Cells are quoted when they contain a comma, quote, CR or LF. Text
+     * that a spreadsheet would execute as a formula (a leading {@code =},
+     * {@code @}, tab, or a {@code +}/{@code -} that is not just a number or
+     * phone number) is prefixed with an apostrophe, so a guest named
+     * {@code =HYPERLINK(...)} cannot run anything when the export is opened
+     * in Excel or Sheets.
+     */
+    static String escape(String value) {
         String text = value == null ? "" : value;
-        boolean quote = text.contains(",") || text.contains("\"") || text.contains("\n");
+        if (looksLikeFormula(text)) {
+            text = "'" + text;
+        }
+        boolean quote = text.contains(",") || text.contains("\"")
+                || text.contains("\n") || text.contains("\r");
         text = text.replace("\"", "\"\"");
         return quote ? "\"" + text + "\"" : text;
+    }
+
+    private static boolean looksLikeFormula(String text) {
+        if (text.isEmpty()) {
+            return false;
+        }
+        char first = text.charAt(0);
+        if (first == '=' || first == '@' || first == '\t' || first == '\r') {
+            return true;
+        }
+        if (first == '+' || first == '-') {
+            // "-250.00" or "+91 98765 43210" are data, not formulas.
+            return !text.matches("[+-][0-9 .()-]*");
+        }
+        return false;
     }
 }
