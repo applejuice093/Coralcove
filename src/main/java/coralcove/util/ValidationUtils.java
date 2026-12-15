@@ -64,6 +64,26 @@ public final class ValidationUtils {
         }
     }
 
+    /**
+     * Optional phone number: digits with spaces, dashes, parentheses and a
+     * leading {@code +}, holding 7-15 digits (the E.164 maximum). Returns
+     * the trimmed value, or "" when blank.
+     */
+    public static String phone(String value, String field) {
+        String phone = optional(value);
+        if (phone.isEmpty()) {
+            return phone;
+        }
+        if (!phone.matches("\\+?[0-9 ()-]+")) {
+            throw new AppException(field + " may only contain digits, spaces, dashes, brackets and a leading +.");
+        }
+        long digits = phone.chars().filter(Character::isDigit).count();
+        if (digits < 7 || digits > 15) {
+            throw new AppException(field + " must have between 7 and 15 digits.");
+        }
+        return phone;
+    }
+
     public static int positiveInt(String raw, String field) {
         try {
             int n = Integer.parseInt(required(raw, field));
