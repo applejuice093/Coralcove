@@ -6,12 +6,19 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 import java.time.temporal.ChronoUnit;
 
 public final class DateUtils {
 
     public static final DateTimeFormatter ISO_DATE = DateTimeFormatter.ISO_LOCAL_DATE;
-    public static final DateTimeFormatter DISPLAY = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+    /**
+     * dd-MM-yyyy, resolved STRICTly. The default SMART resolver silently
+     * turned "31-02-2027" into 28 Feb, so a typo booked the wrong night.
+     * ("uuuu" is required for STRICT; "yyyy" is year-of-era.)
+     */
+    public static final DateTimeFormatter DISPLAY = DateTimeFormatter.ofPattern("dd-MM-uuuu")
+            .withResolverStyle(ResolverStyle.STRICT);
     public static final DateTimeFormatter ISO_STAMP = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
     private static final ZoneId FALLBACK = ZoneId.of("Asia/Kolkata");
 
