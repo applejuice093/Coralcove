@@ -4,6 +4,10 @@ import java.math.BigDecimal;
 
 public final class ValidationUtils {
 
+    /** RFC 5321 limits a forward path to 254 characters. */
+    public static final int MAX_EMAIL_LENGTH = 254;
+    public static final int MAX_PASSWORD_LENGTH = 128;
+
     private ValidationUtils() {
     }
 
@@ -39,6 +43,11 @@ public final class ValidationUtils {
         if (value == null || value.length() < 8) {
             throw new AppException("Password must be at least 8 characters.");
         }
+        // Every login runs 210k PBKDF2 rounds over the password; cap it so a
+        // pasted megabyte of text cannot stall the desktop.
+        if (value.length() > MAX_PASSWORD_LENGTH) {
+            throw new AppException("Password must be at most " + MAX_PASSWORD_LENGTH + " characters.");
+        }
         boolean letter = false;
         boolean digit = false;
         for (int i = 0; i < value.length(); i++) {
@@ -59,6 +68,7 @@ public final class ValidationUtils {
             }
             return;
         }
+        maxLength(email, MAX_EMAIL_LENGTH, "Email");
         if (!email.matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+")) {
             throw new AppException("Enter a valid email address.");
         }
