@@ -15,12 +15,20 @@ public final class Money {
         return new BigDecimal("0.00");
     }
 
+    /**
+     * Parse an amount typed by a user. Accepts the forms staff actually
+     * type, such as {@code 1,250.50}, {@code \u20B91250} or {@code Rs. 1250},
+     * and rounds half-up to paise.
+     */
     public static BigDecimal of(String raw) {
         if (raw == null || raw.isBlank()) {
             return zero();
         }
+        String cleaned = raw.trim()
+                .replaceFirst("^(?i)(\u20B9|rs\\.?|inr)\\s*", "")
+                .replace(",", "");
         try {
-            return new BigDecimal(raw.trim()).setScale(2, ROUND);
+            return new BigDecimal(cleaned).setScale(2, ROUND);
         } catch (NumberFormatException ex) {
             throw new AppException("Enter a valid amount.");
         }
@@ -37,11 +45,16 @@ public final class Money {
         return value.setScale(2, ROUND).toPlainString();
     }
 
+    /** Read a stored scale-2 amount; a corrupt value surfaces as an AppException, not a crash. */
     public static BigDecimal parse(String stored) {
         if (stored == null || stored.isBlank()) {
             return zero();
         }
-        return new BigDecimal(stored).setScale(2, ROUND);
+        try {
+            return new BigDecimal(stored.trim()).setScale(2, ROUND);
+        } catch (NumberFormatException ex) {
+            throw new AppException("Stored amount is not a number: " + stored, ex);
+        }
     }
 
     public static BigDecimal add(BigDecimal a, BigDecimal b) {
