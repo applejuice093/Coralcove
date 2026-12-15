@@ -158,7 +158,7 @@ The initial database (`data/coralcove.db`) is automatically provisioned on first
 ## Repository Structure
 
 ```
-corlcovejavafx/
+Coralcove/
 ├── .mvn/                          # Maven wrapper configuration
 ├── data/                          # Runtime database, logs, and media storage
 │   ├── aadhar/                    # Staged guest KYC document scans
@@ -168,16 +168,16 @@ corlcovejavafx/
 ├── src/
 │   ├── main/
 │   │   ├── java/coralcove/
+│   │   │   ├── config/            # AppConfig: window title, data paths, CORALCOVE_DB override
 │   │   │   ├── dao/               # Data Access Objects (SQL queries & result mapping)
+│   │   │   ├── database/          # SQLite connection manager, schema initializer & migrations
 │   │   │   ├── model/             # Domain entities and immutable records
 │   │   │   ├── service/           # Business logic services & transaction managers
 │   │   │   ├── ui/                # JavaFX views, dialogs, custom components & shell
 │   │   │   ├── util/              # Native PDF compiler, CSV exporter, Money utilities
-│   │   │   ├── Database.java      # SQLite connection manager & schema migrations
 │   │   │   └── Main.java          # JavaFX Application entrypoint & stage configuration
 │   │   └── resources/coralcove/
-│   │       ├── media/             # Curated resort photography and brand assets
-│   │       ├── app-icon.png       # High-resolution application brand icon
+│   │       ├── media/             # Resort photography, avatars and app-icon.png brand icon
 │   │       ├── icon.png           # Multi-resolution stage icon asset
 │   │       └── theme.css          # Master JavaFX styling and luxury design token system
 │   └── test/java/coralcove/       # JUnit 5 automated test suite
@@ -185,6 +185,8 @@ corlcovejavafx/
 ├── report.md                      # Academic internship project report
 ├── presentation_script.md         # Comprehensive slide deck script and defense guide
 ├── pom.xml                        # Maven project dependencies and JavaFX compiler plugin
+├── start.bat                      # One-click launcher for Windows
+├── start.sh                       # Launcher for macOS / Linux
 ├── mvnw.cmd                       # Maven wrapper script for Windows
 └── mvnw                           # Maven wrapper script for Unix/Linux
 ```
@@ -193,9 +195,9 @@ corlcovejavafx/
 
 ## Comprehensive Documentation Links
 
-- [Complete Technical Documentation (`doc.md`)](file:///c:/A/PROJECT/corlcovejavafx/doc.md): Full 900+ line technical reference covering every database table, foreign key constraint, service API, UI controller, and cryptographic algorithm.
-- [Academic Internship Report (`report.md`)](file:///c:/A/PROJECT/corlcovejavafx/report.md): 20-page comprehensive project report structured according to university project curriculum standards.
-- [Project Presentation Deck (`presentation_script.md`)](file:///c:/A/PROJECT/corlcovejavafx/presentation_script.md): 11-slide project defense presentation guide with talking points and viva answers.
+- [Complete Technical Documentation (`doc.md`)](doc.md): Full 900+ line technical reference covering every database table, foreign key constraint, service API, UI controller, and cryptographic algorithm.
+- [Academic Internship Report (`report.md`)](report.md): 20-page comprehensive project report structured according to university project curriculum standards.
+- [Project Presentation Deck (`presentation_script.md`)](presentation_script.md): 11-slide project defense presentation guide with talking points and viva answers.
 
 ---
 
